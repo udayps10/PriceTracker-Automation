@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceTracker - Find the Best Price</title>
+    <link rel="stylesheet" href="/static/style.css?v=5">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z" fill="white"/>
+                        <path d="M12 5l1.5 4.5L18 11l-4.5 1.5L12 17l-1.5-4.5L6 11l4.5-1.5L12 5z" fill="white" opacity="0.5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">PriceTracker</span>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#" class="nav-link">About</a>
+                <a href="#" class="nav-link">How it Works</a>
+                <a href="#" class="nav-link">Features</a>
+            </div>
+            <a href="#compare" class="nav-cta">Start Comparing →</a>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-blob hero-blob-1"></div>
+            <div class="hero-blob hero-blob-2"></div>
+            <div class="hero-blob hero-blob-3"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Find the Best Price,<br>
+                    <span class="highlight">Across</span> the Web
+                </h1>
+                <p class="hero-subtitle">
+                    Compare prices on Amazon, Flipkart and more —<br>
+                    in one place.
+                </p>
+                <div class="search-box" id="compare">
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5Z" stroke="#94a3b8" stroke-width="2"/>
+                            <path d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5Z" stroke="#94a3b8" stroke-width="2"/>
+                            <path d="m21 21-5.197-5.197" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="productUrl" 
+                            class="search-input" 
+                            placeholder="Paste product link (e.g. Amazon URL)..."
+                            onkeypress="if(event.key==='Enter')comparePrices()"
+                        >
+                    </div>
+                    <button class="search-btn" onclick="comparePrices()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="7" stroke="white" stroke-width="2"/>
+                            <path d="m21 21-5.197-5.197" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Compare Prices</span>
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-backdrop"></div>
+                <div class="product-card">
+                    <div class="accent-marks">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="product-image">
+                        <svg viewBox="0 0 220 220" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Black over-ear headphones">
+                            <path d="M48 152 V110 A62 62 0 0 1 172 110 V152" fill="none" stroke="#141414" stroke-width="21" stroke-linecap="round"/>
+                            <path d="M62 104 A48 48 0 0 1 158 104" fill="none" stroke="#4a4a4a" stroke-width="9" stroke-linecap="round"/>
+                            <rect x="24" y="132" width="48" height="78" rx="24" fill="#161616"/>
+                            <ellipse cx="48" cy="171" rx="17" ry="31" fill="#303030"/>
+                            <rect x="148" y="132" width="48" height="78" rx="24" fill="#161616"/>
+                            <ellipse cx="172" cy="171" rx="17" ry="31" fill="#303030"/>
+                            <path d="M48 126 V140" stroke="#5a5a5a" stroke-width="7" stroke-linecap="round"/>
+                            <path d="M172 126 V140" stroke="#5a5a5a" stroke-width="7" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <div class="store-info">
+                                <div class="store-logo amazon">
+                                    <svg width="26" height="26" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="Amazon">
+                                        <text x="20" y="26" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#131921">a</text>
+                                        <path d="M7 29 C15 35, 27 35, 33 29" stroke="#ff9900" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+                                        <path d="M34 28.5 L27 26 L29.5 32.5 Z" fill="#ff9900"/>
+                                    </svg>
+                                </div>
+                                <span class="store-name">Amazon</span>
+                            </div>
+                            <span class="price">₹4,999</span>
+                            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="m9 18 6-6-6-6" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="price-item">
+                            <div class="store-info">
+                                <div class="store-logo flipkart">
+                                    <svg width="22" height="24" viewBox="0 0 24 26" xmlns="http://www.w3.org/2000/svg" aria-label="Flipkart">
+                                        <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="#2874f0" stroke-width="2.4" stroke-linecap="round"/>
+                                        <rect x="10.3" y="9" width="3.6" height="15" rx="1.2" fill="#2874f0"/>
+                                        <rect x="7" y="13" width="10.6" height="3.4" rx="1.2" fill="#2874f0"/>
+                                    </svg>
+                                </div>
+                                <span class="store-name">Flipkart</span>
+                            </div>
+                            <div class="price-with-badge">
+                                <span class="price">₹4,750</span>
+                                <span class="badge">Best Price</span>
+                            </div>
+                            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="m9 18 6-6-6-6" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="price-item">
+                            <div class="store-info">
+                                <div class="store-logo myntra">
+                                    <svg width="26" height="26" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-label="Myntra">
+                                        <defs>
+                                            <linearGradient id="mynGrad" x1="0" y1="0" x2="1" y2="1">
+                                                <stop offset="0" stop-color="#ff3f6c"/>
+                                                <stop offset="0.55" stop-color="#ff5c39"/>
+                                                <stop offset="1" stop-color="#ffb400"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M4 26 L11 6 L16 17 L21 6 L28 26 L22.5 26 L19.5 17.5 L16 25 L12.5 17.5 L9.5 26 Z" fill="url(#mynGrad)"/>
+                                    </svg>
+                                </div>
+                                <span class="store-name">Myntra</span>
+                            </div>
+                            <span class="price">₹5,199</span>
+                            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="m9 18 6-6-6-6" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="feature-text">
+                    <h3>Instant Comparison</h3>
+                    <p>Get results in seconds</p>
+                </div>
+            </div>
+            <div class="feature-divider"></div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="m9 12 2 2 4-4" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="feature-text">
+                    <h3>Trusted Sources</h3>
+                    <p>Shop with confidence</p>
+                </div>
+            </div>
+            <div class="feature-divider"></div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="7" cy="7" r="1" fill="#3b82f6"/>
+                    </svg>
+                </div>
+                <div class="feature-text">
+                    <h3>Save More</h3>
+                    <p>Never overpay again</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section (Hidden by default) -->
+    <section class="results-section" id="resultsSection" style="display: none;">
+        <div class="results-container">
+            <h2 class="results-title">Price Comparison Results</h2>
+            <div class="results-loading" id="resultsLoading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Comparing prices across stores...</p>
+            </div>
+            <div class="results-grid" id="resultsGrid">
+                <!-- Results will be inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z" fill="white"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">PriceTracker</span>
+                </a>
+                <p class="footer-tagline">Find the best prices across the web.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <a href="#">Features</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">API</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 PriceTracker. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/static/app.js?v=6"></script>
+</body>
+</html>
