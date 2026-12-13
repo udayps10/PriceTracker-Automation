@@ -1,5 +1,5 @@
 // API Configuration
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = '';
 
 // Toggle mobile menu
 function toggleMobileMenu() {
@@ -67,7 +67,12 @@ async function comparePrices() {
         });
         
         if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
+            let detail = '';
+            try {
+                const errBody = await response.json();
+                detail = errBody.error || '';
+            } catch (e) { /* not JSON */ }
+            throw new Error(detail || `HTTP error! status: ${response.status}`);
         }
         
         const data = await response.json();

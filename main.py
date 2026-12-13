@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from dotenv import load_dotenv
 from pydantic import BaseModel
 import requests
@@ -32,6 +32,17 @@ def home():
 
 @app.post("/products")
 def compare(product: Product):
-    data = {"query": product.query}
-    response = requests.post(N8N_WEBHOOK_URL, json=data)
-    return response.json()
+    if not N8N_WEBHOOK_URL:
+        return JSONResponse(
+            status_code=503,
+            content={"error": "N8N_WEBHOOK_URL is not configured on this server (missing .env)"},
+        )
+    try:
+        response = requests.post(N8N_WEBHOOK_URL, json={"query": product.query}, timeout=30)
+        response.raise_for_status()
+        return response.json()
+    except requests.RequestException as e:
+        return JSONResponse(
+            status_code=502,
+            content={"error": f"n8n webhook request failed: {e}"},
+        )
