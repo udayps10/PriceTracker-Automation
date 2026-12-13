@@ -181,38 +181,54 @@ function renderResults(data, container) {
 function extractQueryFromUrl(input) {
     // If it doesn't look like a URL, return as-is
     if (!/^https?:\/\//i.test(input)) return input;
-    
+
     try {
         const url = new URL(input);
         const params = url.searchParams;
-        
-        // Common search params
+
+        // 1. Common search params (?q=, ?query=, ?search=, ...)
         for (const key of ['q', 'query', 'search', 's', 'keyword', 'k']) {
             const v = params.get(key);
-            if (v) return v;
+            if (v && v.trim()) return v.trim();
         }
-        
-        // Try to build a query from the URL path segments
-        // e.g. /product/apple-iphone-16-128-gb-white-m0xrsw-8590290 -> "apple iphone 16 128 gb white"
-        const segments = url.pathname.split('/').filter(Boolean);
-        if (segments.length) {
-            let last = segments[segments.length - 1];
-            // Remove file extensions
-            last = last.replace(/\.(html?|php|aspx?)$/i, '');
-            // Repeatedly remove trailing id-like tokens (e.g. -m0xrsw, -8590290)
+
+        // Tokens that never start a product name
+        const JUNK = new Set([
+            'dp', 'gp', 'pd', 'ref', 'p', 's', 'd', 'product', 'products',
+            'detail', 'item', 'asin', 'shop', 'sbs', 'sccl', 'html', 'php',
+            'aspx', 'www', 'com', 'in',
+        ]);
+
+        // Strip trailing ID tokens (must contain a digit, so real words like
+        // "Headphones" or "white" are never removed)
+        const stripIds = (s) => {
             let prev;
             do {
-                prev = last;
-                last = last.replace(/-[a-z0-9]{6,}$/i, '');
-            } while (last !== prev);
-            const words = last
-                .replace(/[-_+]+/g, ' ')
-                .replace(/\s+/g, ' ')
-                .trim();
-            if (words.length > 2) return words;
+                prev = s;
+                s = s.replace(/-[a-z0-9]*\d[a-z0-9]*$/i, '');
+            } while (s !== prev);
+            return s;
+        };
+
+        // 2. Score every path segment by how word-like it is
+        let best = '';
+        let bestScore = 0;
+        for (const seg of url.pathname.split('/').filter(Boolean)) {
+            const clean = stripIds(seg.replace(/\.(html?|php|aspx?)$/i, ''));
+            if (!clean) continue;
+            if (/^[A-Z0-9]{10}$/.test(clean)) continue; // Amazon ASIN
+            const words = clean.split(/[-_+=]+/).filter(Boolean);
+            if (!words.length) continue;
+            if (JUNK.has(words[0].toLowerCase())) continue;
+            const letters = (clean.match(/[a-z]/gi) || []).length;
+            if (letters >= 6 && letters > bestScore) {
+                bestScore = letters;
+                best = words.join(' ');
+            }
         }
-        
-        // Fallback: use hostname + last path word
+        if (best) return best.replace(/\s+/g, ' ').trim();
+
+        // 3. Fallback: hostname
         return url.hostname.replace(/^www\./, '');
     } catch {
         return input;
